@@ -42,12 +42,15 @@ then
 	fi
 fi
 
-# 4) Barometer: internal I2C, prefer DPS310 and keep SPL06 fallback
+# 4) Barometer: internal I2C, prefer DPS310 and keep Goertek fallback
 if ! dps310 start -I -a 0x77 -q
 then
 	if ! spl06 start -I -a 0x76 -q
 	then
-		dps310 start -I -a 0x76 -q
+		if ! spa06 start -I -a 0x76 -q
+		then
+			dps310 start -I -a 0x76 -q
+		fi
 	fi
 fi
 
