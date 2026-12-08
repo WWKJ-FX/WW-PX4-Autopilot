@@ -55,7 +55,7 @@ then
 fi
 
 # 5) Magnetometer: prefer QMC5883P @ 0x2C, then QMC5883L @ 0x0D, then IST8310 @ 0x0E
-if ! qmc5883p start -I -a 0x2C -R 6 -q
+if ! qmc5883p start -I -a 0x2C -R 10 -q
 then
 	if ! qmc5883l start -I -a 0x0D -R 6 -q
 	then
