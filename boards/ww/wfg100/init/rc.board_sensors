@@ -14,13 +14,16 @@ param set IMU_ACCEL_CUTOFF 20
 # 2) IMU1: SPI1 (-b 1)
 if ! w689 start -s -b 1 -R 6 -q
 then
-	if ! w688 start -s -b 1 -R 6 -q
+	if ! icm42670p start -s -b 1 -R 6 -q
 	then
-		if ! icm42605 start -s -b 1 -R 26 -q
+		if ! w688 start -s -b 1 -R 6 -q
 		then
-			if ! icm42688p start -s -b 1 -R 26 -q
+			if ! icm42605 start -s -b 1 -R 26 -q
 			then
-				bmi270 start -s -b 1 -R 8 -q
+				if ! icm42688p start -s -b 1 -R 26 -q
+				then
+					bmi270 start -s -b 1 -R 8 -q
+				fi
 			fi
 		fi
 	fi
@@ -30,13 +33,16 @@ fi
 # Start W689 first, keep fallback chain for other IMU variants.
 if ! w689 start -s -b 4 -R 6 -q
 then
-	if ! w688 start -s -b 4 -R 6 -q
+	if ! icm42670p start -s -b 4 -R 6 -q
 	then
-		if ! icm42605 start -s -b 4 -R 26 -q
+		if ! w688 start -s -b 4 -R 6 -q
 		then
-			if ! icm42688p start -s -b 4 -R 26 -q
+			if ! icm42605 start -s -b 4 -R 26 -q
 			then
-				bmi270 start -s -b 4 -R 8 -q
+				if ! icm42688p start -s -b 4 -R 26 -q
+				then
+					bmi270 start -s -b 4 -R 8 -q
+				fi
 			fi
 		fi
 	fi
