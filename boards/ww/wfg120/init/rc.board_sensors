@@ -8,10 +8,10 @@ board_adc start
 
 # 2) IMU1: SPI1 (-b 1)
 # Betaflight target uses CW270. W68x in PX4 needs an extra roll-180 compensation.
-# Temporarily start ICM42670P without rotation for hardware orientation testing.
+# ICM42670P uses roll-180 compensation validated on WFG120 hardware.
 if ! w689 start -s -b 1 -R 0 -q
 then
-	if ! icm42670p start -s -b 1 -R 0 -q
+	if ! icm42670p start -s -b 1 -R 8 -q
 	then
 		if ! w688 start -s -b 1 -R 0 -q
 		then
@@ -29,7 +29,7 @@ fi
 # 3) IMU2: SPI2 (-b 2)
 if ! w689 start -s -b 2 -R 0 -q
 then
-	if ! icm42670p start -s -b 2 -R 0 -q
+	if ! icm42670p start -s -b 2 -R 8 -q
 	then
 		if ! w688 start -s -b 2 -R 0 -q
 		then
