@@ -11,12 +11,12 @@ param set IMU_GYRO_CUTOFF 25
 param set IMU_DGYRO_CUTOFF 12
 param set IMU_ACCEL_CUTOFF 20
 
-# Temporary ICM42670P orientation test; restore the validated rotation after testing.
+# ICM42670P uses roll-180/yaw-270 compensation validated on WFG100 hardware.
 
 # 2) IMU1: SPI1 (-b 1)
 if ! w689 start -s -b 1 -R 6 -q
 then
-	if ! icm42670p start -s -b 1 -R 0 -q
+	if ! icm42670p start -s -b 1 -R 14 -q
 	then
 		if ! w688 start -s -b 1 -R 6 -q
 		then
@@ -35,7 +35,7 @@ fi
 # Start W689 first, keep fallback chain for other IMU variants.
 if ! w689 start -s -b 4 -R 6 -q
 then
-	if ! icm42670p start -s -b 4 -R 0 -q
+	if ! icm42670p start -s -b 4 -R 14 -q
 	then
 		if ! w688 start -s -b 4 -R 6 -q
 		then
