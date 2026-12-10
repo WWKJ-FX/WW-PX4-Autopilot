@@ -39,6 +39,7 @@
 constexpr px4_spi_bus_t px4_spi_buses[SPI_BUS_MAX_BUS_ITEMS] = {
 	initSPIBus(SPI::Bus::SPI1, {
 		initSPIDevice(DRV_IMU_DEVTYPE_W689, SPI::CS{GPIO::PortB, GPIO::Pin2}, SPI::DRDY{GPIO::PortA, GPIO::Pin4}),
+		initSPIDevice(DRV_IMU_DEVTYPE_ICM42670P, SPI::CS{GPIO::PortB, GPIO::Pin2}, SPI::DRDY{GPIO::PortA, GPIO::Pin4}),
 		initSPIDevice(DRV_IMU_DEVTYPE_W688, SPI::CS{GPIO::PortB, GPIO::Pin2}, SPI::DRDY{GPIO::PortA, GPIO::Pin4}),
 		initSPIDevice(DRV_IMU_DEVTYPE_ICM42605, SPI::CS{GPIO::PortB, GPIO::Pin2}, SPI::DRDY{GPIO::PortA, GPIO::Pin4}),
 		initSPIDevice(DRV_IMU_DEVTYPE_ICM42688P, SPI::CS{GPIO::PortB, GPIO::Pin2}, SPI::DRDY{GPIO::PortA, GPIO::Pin4}),
@@ -46,6 +47,7 @@ constexpr px4_spi_bus_t px4_spi_buses[SPI_BUS_MAX_BUS_ITEMS] = {
 	}),
 	initSPIBus(SPI::Bus::SPI2, {
 		initSPIDevice(DRV_IMU_DEVTYPE_W689, SPI::CS{GPIO::PortB, GPIO::Pin12}, SPI::DRDY{GPIO::PortD, GPIO::Pin10}),
+		initSPIDevice(DRV_IMU_DEVTYPE_ICM42670P, SPI::CS{GPIO::PortB, GPIO::Pin12}, SPI::DRDY{GPIO::PortD, GPIO::Pin10}),
 		initSPIDevice(DRV_IMU_DEVTYPE_W688, SPI::CS{GPIO::PortB, GPIO::Pin12}, SPI::DRDY{GPIO::PortD, GPIO::Pin10}),
 		initSPIDevice(DRV_IMU_DEVTYPE_ICM42605, SPI::CS{GPIO::PortB, GPIO::Pin12}, SPI::DRDY{GPIO::PortD, GPIO::Pin10}),
 		initSPIDevice(DRV_IMU_DEVTYPE_ICM42688P, SPI::CS{GPIO::PortB, GPIO::Pin12}, SPI::DRDY{GPIO::PortD, GPIO::Pin10}),
